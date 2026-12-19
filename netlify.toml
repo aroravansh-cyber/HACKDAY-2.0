@@ -1,8 +1,8 @@
+
 # FundPilot - Netlify Configuration
 
 [build]
   publish = "frontend"
-  command = "if [ -z \"$API_BASE_URL\" ]; then echo 'ERROR: API_BASE_URL is missing'; exit 1; fi; echo \"window.FUNDPILOT_CONFIG = { API_BASE_URL: '$API_BASE_URL' };\" > frontend/js/config.js"
 
 # Security headers
 [[headers]]
