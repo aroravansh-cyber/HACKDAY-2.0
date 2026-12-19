@@ -1,5 +1,13 @@
-# Netlify serves the static frontend. The build step writes the backend URL
-# (your Render service) into frontend/js/config.js from the API_BASE_URL env var.
+# FundPilot - Netlify Configuration
+
 [build]
   publish = "frontend"
-  command = '''echo "window.FUNDPILOT_CONFIG = { API_BASE_URL: '$API_BASE_URL' };" > frontend/js/config.js'''
+  command = "if [ -z \"$API_BASE_URL\" ]; then echo 'ERROR: API_BASE_URL is missing'; exit 1; fi; echo \"window.FUNDPILOT_CONFIG = { API_BASE_URL: '$API_BASE_URL' };\" > frontend/js/config.js"
+
+# Security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
