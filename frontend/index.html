@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FundPilot - Smart Financial Planner</title>
+  <meta name="description" content="FundPilot: your money, your goals, smarter decisions. Enter your income, expenses and goals to get a personalised money plan.">
+  <meta name="theme-color" content="#151c21">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('fundpilot_prefs')||'{}'),r=document.documentElement;if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;}catch(e){}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="FundPilot home"><img src="assets/images/logo.svg" alt="" width="34" height="34"><span>Fund<b>Pilot</b></span></a>
+    <nav class="nav-desktop" aria-label="Main">
+        <a class="nav-link" href="index.html" aria-current="page"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+    </nav>
+    <div class="header-actions">
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="icon"></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <div class="brand"><img src="assets/images/logo.svg" alt="" width="30" height="30"><span>Fund<b>Pilot</b></span></div>
+  <nav aria-label="Mobile">
+        <a class="nav-link" href="index.html" aria-current="page"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+  </nav>
+  <hr>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+</div>
+<main id="top">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle">Smart <span>Financial Planner</span></h1>
+      <p class="tagline">Your Money. Your Goals. Smarter Decisions.</p>
+      <p class="lead">Enter your income, expenses and goals, and let FundPilot create a personalised money plan for you. Nothing you enter is saved.</p>
+
+      <form id="planForm" class="card" novalidate>
+        <h2 class="card-title"><i data-lucide="wallet" class="icon"></i>Your Financial Details</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="income">Monthly income</label>
+            <div class="input-wrap"><i data-lucide="wallet" class="icon"></i>
+              <input id="income" name="income" type="number" inputmode="decimal" min="0" step="any" placeholder="0" class="has-suffix" autocomplete="off" >
+              <span class="cur-sym" data-cur-symbol></span></div>
+            <p class="error" id="err-income" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="savings">Existing savings <span class="opt">(optional)</span></label>
+            <div class="input-wrap"><i data-lucide="piggy-bank" class="icon"></i>
+              <input id="savings" name="savings" type="number" inputmode="decimal" min="0" step="any" placeholder="0" class="has-suffix" autocomplete="off" >
+              <span class="cur-sym" data-cur-symbol></span></div>
+            <p class="error" id="err-savings" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="fixed">Fixed expenses (rent, EMIs, bills)</label>
+            <div class="input-wrap"><i data-lucide="calendar-clock" class="icon"></i>
+              <input id="fixed" name="fixed" type="number" inputmode="decimal" min="0" step="any" placeholder="0" class="has-suffix" autocomplete="off" >
+              <span class="cur-sym" data-cur-symbol></span></div>
+            <p class="error" id="err-fixed" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="variable">Variable expenses (food, travel, shopping)</label>
+            <div class="input-wrap"><i data-lucide="shopping-cart" class="icon"></i>
+              <input id="variable" name="variable" type="number" inputmode="decimal" min="0" step="any" placeholder="0" class="has-suffix" autocomplete="off" >
+              <span class="cur-sym" data-cur-symbol></span></div>
+            <p class="error" id="err-variable" role="alert"></p>
+          </div>
+          <div class="field full"><p class="hint" id="liveHint" hidden><i data-lucide="triangle-alert" class="icon"></i><span></span></p></div>
+
+          <div class="field full">
+            <span class="field-label">Your goals <span class="opt">(optional, add a target amount for better estimates)</span></span>
+            <div id="goalList"></div>
+            <div><button type="button" class="link-btn" id="addGoal"><i data-lucide="plus" class="icon"></i>Add another goal</button></div>
+            <p class="error" id="err-goals" role="alert"></p>
+          </div>
+
+          <div class="field full">
+            <label for="priority">Priority</label>
+            <div class="input-wrap"><i data-lucide="star" class="icon"></i>
+              <select id="priority" name="priority">
+                <option value="balanced">Balanced</option>
+                <option value="emergency">Build an emergency fund first</option>
+                <option value="savings">Maximise savings</option>
+                <option value="goals">Reach my goals faster</option>
+                <option value="spending">Reduce my spending</option>
+              </select>
+              <i data-lucide="chevron-down" class="icon chev"></i></div>
+          </div>
+
+          <div class="field full">
+            <label for="notes">Anything else? <span class="opt">(optional, e.g. loans, irregular income, family to support)</span></label>
+            <textarea id="notes" name="notes" rows="2" maxlength="500" placeholder="Add any details that affect your finances"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <div class="form-error" id="formError" role="alert" hidden><i data-lucide="circle-alert" class="icon"></i><span></span></div>
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn"><i data-lucide="sparkles" class="icon"></i><span>Get My Plan</span></button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+    <div class="hero-art"><img src="assets/images/hero.svg" alt="A jar of coins with a plant growing out of it beside a rising bar chart" width="520" height="440"></div>
+  </section>
+
+  <section class="features" aria-label="Benefits">
+    <div class="feature"><div class="badge"><i data-lucide="shield-check" class="icon"></i></div><div><strong>Plan Smarter</strong><span>Make better financial choices</span></div></div>
+    <div class="feature"><div class="badge"><i data-lucide="piggy-bank" class="icon"></i></div><div><strong>Save More</strong><span>Build a secure future</span></div></div>
+    <div class="feature"><div class="badge"><i data-lucide="rocket" class="icon"></i></div><div><strong>Achieve Goals</strong><span>Turn dreams into reality</span></div></div>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="resultsTitle" hidden>
+    <div class="results-head">
+      <h2 id="resultsTitle">Your Financial Plan</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="resetBtn"><i data-lucide="rotate-ccw" class="icon"></i>Reset</button>
+    </div>
+    <div class="alerts" id="alerts"></div>
+    <div class="stats" id="stats"></div>
+    <div class="alloc-grid" id="allocGrid"></div>
+    <div class="charts">
+      <div class="card"><h3 class="card-title"><i data-lucide="chart-pie" class="icon"></i>Money allocation</h3><div class="chart-box" id="box-allocation"><canvas id="chartAllocation" role="img" aria-label="Doughnut chart of how your income is allocated"></canvas></div></div>
+      <div class="card"><h3 class="card-title"><i data-lucide="shopping-cart" class="icon"></i>Expense breakdown</h3><div class="chart-box" id="box-expenses"><canvas id="chartExpenses" role="img" aria-label="Bar chart of fixed, variable and total expenses"></canvas></div></div>
+      <div class="card"><h3 class="card-title"><i data-lucide="chart-column" class="icon"></i>Recommended budget</h3><div class="chart-box" id="box-budget"><canvas id="chartBudget" role="img" aria-label="Bar chart of the recommended monthly budget distribution"></canvas></div></div>
+    </div>
+    <div class="two-col">
+      <div class="card"><h3 class="card-title"><i data-lucide="target" class="icon"></i>Goal-based allocation</h3><div id="goalPlan"></div></div>
+      <div class="card"><h3 class="card-title"><i data-lucide="shield-check" class="icon"></i>Emergency savings</h3><div id="emergency"></div></div>
+    </div>
+    <div class="card"><h3 class="card-title"><i data-lucide="search" class="icon"></i>Spending observations</h3><ul class="list" id="observations"></ul></div>
+    <div class="card">
+      <h3 class="card-title"><i data-lucide="lightbulb" class="icon"></i>Smart Recommendations</h3>
+      <p class="note" style="margin:-0.5rem 0 1rem">Generated by FundPilot's rule-based engine from the numbers you entered. No machine learning is used.</p>
+      <div class="recs" id="recs"></div>
+    </div>
+    <p class="disclaimer"><i data-lucide="info" class="icon"></i><span id="disclaimer"></span></p>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Bottom">
+  <a class="bn" href="index.html" aria-current="page"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="bn" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="bn" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

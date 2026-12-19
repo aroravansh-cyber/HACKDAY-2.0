@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="A jar of coins with a plant growing from it and a rising bar chart">
+  <defs>
+    <linearGradient id="blob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#dcfce7"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#bbf7d0"/></linearGradient>
+  </defs>
+  <path d="M50 250C10 140 120 30 260 40C410 50 510 140 488 275C472 380 360 430 250 420C130 410 85 340 50 250Z" fill="url(#blob)" opacity=".9"/>
+  <rect x="338" y="215" width="36" height="120" rx="6" fill="url(#bar)" opacity=".75"/>
+  <rect x="384" y="165" width="36" height="170" rx="6" fill="url(#bar)" opacity=".85"/>
+  <rect x="430" y="105" width="36" height="230" rx="6" fill="url(#bar)"/>
+  <path d="M310 215 L372 160 L405 182 L462 92" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <path d="M430 88 H468 V126" fill="none" stroke="#22c55e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>
+  <ellipse cx="225" cy="392" rx="150" ry="17" fill="#86efac" opacity=".55"/>
+  <path d="M135 212 Q135 185 165 185 H285 Q315 185 315 212 V335 Q315 392 225 392 Q135 392 135 335Z" fill="#f0fdf4" fill-opacity=".85" stroke="#86efac" stroke-width="5"/>
+  <rect x="160" y="160" width="130" height="34" rx="10" fill="#dcfce7" stroke="#86efac" stroke-width="4"/>
+  <rect x="148" y="134" width="154" height="34" rx="14" fill="#1f2937"/>
+  <g fill="url(#gold)" stroke="#d97706" stroke-width="3">
+    <ellipse cx="180" cy="372" rx="38" ry="11"/><ellipse cx="238" cy="378" rx="40" ry="11"/><ellipse cx="205" cy="360" rx="38" ry="11"/>
+    <ellipse cx="262" cy="362" rx="34" ry="10"/><ellipse cx="150" cy="352" rx="22" ry="9"/>
+  </g>
+  <circle cx="225" cy="285" r="62" fill="url(#gold)" stroke="#d97706" stroke-width="4"/>
+  <circle cx="225" cy="285" r="49" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="3 5"/>
+  <path d="M203 262 H249 M203 279 H249 M203 262 H220 C246 262 246 296 220 296 H203 L240 333" fill="none" stroke="#1f2937" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M225 134 C225 112 225 100 225 86" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M225 100 C188 98 166 66 184 42 C220 42 236 72 225 100Z" fill="#22c55e"/>
+  <path d="M227 94 C264 86 290 54 274 30 C240 30 222 60 227 94Z" fill="#16a34a"/>
+</svg>
