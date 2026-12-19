@@ -1,5 +1,6 @@
 # FundPilot
 
+
 **Your Money. Your Goals. Smarter Decisions.**
 
 FundPilot is a one-time financial planning simulator. You enter income, expenses, savings and goals; a Flask backend returns a personalised allocation plan, shown with charts.
@@ -7,6 +8,10 @@ FundPilot is a one-time financial planning simulator. You enter income, expenses
 - No login, no database, no tracking of financial data. Inputs live only in memory for one request and are never logged or stored. The browser keeps only display preferences (theme, text size, currency).
 - The recommendation engine is **rule-based** (plain arithmetic and explicit rules). It is not machine learning and the app does not claim otherwise. It needs no API key.
 - Educational guidance only, not personalised financial advice. No investment returns are promised.
+
+## Team Member
+- Vansh Arora(Backend Developer & Deployment)
+- Kajal Verma(Frontend Developer & Testing)
 
 ## Project structure
 
