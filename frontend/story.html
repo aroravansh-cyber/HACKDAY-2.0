@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Money Stories - FundPilot</title>
+  <meta name="description" content="Learn how everyday money choices play out over time through short interactive stories.">
+  <meta name="theme-color" content="#151c21">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('fundpilot_prefs')||'{}'),r=document.documentElement;if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;}catch(e){}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="FundPilot home"><img src="assets/images/logo.svg" alt="" width="34" height="34"><span>Fund<b>Pilot</b></span></a>
+    <nav class="nav-desktop" aria-label="Main">
+        <a class="nav-link" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="story.html" aria-current="page"><i data-lucide="book-open" class="icon"></i>Stories</a>
+        <a class="nav-link" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+    </nav>
+    <div class="header-actions">
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="icon"></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <div class="brand"><img src="assets/images/logo.svg" alt="" width="30" height="30"><span>Fund<b>Pilot</b></span></div>
+  <nav aria-label="Mobile">
+        <a class="nav-link" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="story.html" aria-current="page"><i data-lucide="book-open" class="icon"></i>Stories</a>
+        <a class="nav-link" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+  </nav>
+  <hr>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+</div>
+<main>
+  <div class="page-head"><h1>Money Stories</h1><p>Make the choices. See what happens to savings, debt and prices over the next months.</p></div>
+  <p class="sim-banner"><i data-lucide="flask-conical" class="icon"></i><span><b>SIMULATION.</b> Fictional characters and example rates, for learning only. This is not financial advice and no real money or personal data is used.</span></p>
+
+  <section id="pickerWrap" aria-label="Choose a story">
+    <div class="story-grid" id="picker"></div>
+    <div class="card assume-card"><h2 class="card-title"><i data-lucide="sliders-horizontal" class="icon"></i>Assumptions used in every story</h2>
+      <div class="kv" id="assumptions"></div>
+      <p class="note" style="margin-top:.8rem">These are example numbers chosen for teaching. Real rates vary by lender, so always read the terms.</p></div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="results-head"><h2 id="storyTitle"></h2><button type="button" class="btn btn-ghost btn-sm" id="backBtn"><i data-lucide="arrow-left" class="icon"></i>All stories</button></div>
+    <p class="note" id="storyIntro" style="margin-bottom:1rem"></p>
+    <div class="stats">
+      <div class="card stat"><div class="badge"><i data-lucide="calendar" class="icon"></i></div><div><small>Month</small><div class="num" id="sMonth">0</div></div></div>
+      <div class="card stat"><div class="badge"><i data-lucide="piggy-bank" class="icon"></i></div><div><small>Savings</small><div class="num" id="sCash"></div></div></div>
+      <div class="card stat"><div class="badge"><i data-lucide="trending-down" class="icon"></i></div><div><small>Debt</small><div class="num" id="sDebt"></div></div></div>
+    </div>
+    <div class="two-col story-cols">
+      <div class="card round-card" aria-live="polite">
+        <p class="eyebrow" id="roundNo"></p>
+        <h3 class="round-title" id="roundTitle"></h3>
+        <p id="roundText" class="round-text"></p>
+        <div class="choices" id="choices"></div>
+        <div id="result" hidden>
+          <p class="alert info"><i data-lucide="info" class="icon"></i><span id="resultText"></span></p>
+          <button type="button" class="btn btn-primary" id="nextBtn" style="margin-top:.9rem"><span>Next decision</span><i data-lucide="arrow-right" class="icon"></i></button>
+        </div>
+      </div>
+      <div class="card"><h3 class="card-title"><i data-lucide="chart-line" class="icon"></i>Your money over time</h3><div class="chart-box"><canvas id="storyChart" role="img" aria-label="Line chart of savings and debt month by month"></canvas></div></div>
+    </div>
+  </section>
+
+  <section id="debrief" hidden aria-labelledby="dHead" class="debrief">
+    <div class="results-head"><h2 id="dHead"></h2></div>
+    <div class="stats stats-6" id="dStats"></div>
+    <div class="two-col" style="margin-top:1rem">
+      <div class="card"><h3 class="card-title"><i data-lucide="split" class="icon"></i>Where you could have chosen differently</h3><ul class="list" id="dDiffs"></ul></div>
+      <div class="card"><h3 class="card-title"><i data-lucide="graduation-cap" class="icon"></i>What you learned</h3><ul class="list" id="dLessons"></ul></div>
+    </div>
+    <div class="form-actions" style="grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin-top:1rem">
+      <button type="button" class="btn btn-primary" id="replayBtn"><i data-lucide="rotate-ccw" class="icon"></i>Try again differently</button>
+      <button type="button" class="btn btn-ghost" id="otherBtn"><i data-lucide="book-open" class="icon"></i>Another story</button>
+    </div>
+    <p class="disclaimer" style="margin-top:1rem"><i data-lucide="info" class="icon"></i><span>Educational simulation using example rates. Not personalised financial advice.</span></p>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Bottom">
+  <a class="bn" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="bn" href="story.html" aria-current="page"><i data-lucide="book-open" class="icon"></i>Stories</a>
+        <a class="bn" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="bn" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/story-data.js"></script>
+<script src="js/story-engine.js"></script>
+<script src="js/story.js"></script>
+</body>
+</html>

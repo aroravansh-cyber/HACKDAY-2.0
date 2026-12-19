@@ -1,6 +1,5 @@
 # FundPilot
 
-
 **Your Money. Your Goals. Smarter Decisions.**
 
 FundPilot is a one-time financial planning simulator. You enter income, expenses, savings and goals; a Flask backend returns a personalised allocation plan, shown with charts.
@@ -9,9 +8,9 @@ FundPilot is a one-time financial planning simulator. You enter income, expenses
 - The recommendation engine is **rule-based** (plain arithmetic and explicit rules). It is not machine learning and the app does not claim otherwise. It needs no API key.
 - Educational guidance only, not personalised financial advice. No investment returns are promised.
 
-## Team Member
-- Vansh Arora(Backend Developer & Deployment)
-- Kajal Verma(Frontend Developer & Testing)
+## Money Stories (HackDay 2.0, FIN02)
+
+`frontend/story.html` adds four short branching stories (surplus income, urgent expense, seasonal dip, fake-offer fraud). Each decision changes savings, debt, interest and inflation month by month, ends with a debrief that compares your choices with a smarter path, and shows every example rate used. It runs fully in the browser (`story-data.js` content, `story-engine.js` simulation, `story.js` UI); nothing is stored or sent. Educational simulation only.
 
 ## Project structure
 
