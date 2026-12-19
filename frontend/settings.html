@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Settings - FundPilot</title>
+  <meta name="description" content="Choose theme, text size and currency for FundPilot.">
+  <meta name="theme-color" content="#151c21">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('fundpilot_prefs')||'{}'),r=document.documentElement;if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;}catch(e){}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="FundPilot home"><img src="assets/images/logo.svg" alt="" width="34" height="34"><span>Fund<b>Pilot</b></span></a>
+    <nav class="nav-desktop" aria-label="Main">
+        <a class="nav-link" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html" aria-current="page"><i data-lucide="settings" class="icon"></i>Settings</a>
+    </nav>
+    <div class="header-actions">
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="icon"></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <div class="brand"><img src="assets/images/logo.svg" alt="" width="30" height="30"><span>Fund<b>Pilot</b></span></div>
+  <nav aria-label="Mobile">
+        <a class="nav-link" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html" aria-current="page"><i data-lucide="settings" class="icon"></i>Settings</a>
+  </nav>
+  <hr>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+</div>
+<main>
+  <div class="page-head"><h1>Settings</h1><p>Changes apply immediately. Preferences stay in this browser; your financial details are never stored.</p></div>
+  <div class="settings">
+    <section class="card" aria-labelledby="s-appearance">
+      <h2 class="card-title" id="s-appearance"><i data-lucide="palette" class="icon"></i>Appearance</h2>
+      <div class="setting-row">
+        <div class="label"><i data-lucide="sun" class="icon"></i><div><b>Theme</b><small>Choose your preferred theme</small></div></div>
+        <div class="segmented" role="group" aria-label="Theme">
+          <button type="button" data-theme-pick="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-pick="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s-access">
+      <h2 class="card-title" id="s-access"><i data-lucide="accessibility" class="icon"></i>Accessibility</h2>
+      <div class="setting-row">
+        <div class="label"><i data-lucide="a-large-small" class="icon"></i><div><b>Font size</b><small>Adjust text size</small></div></div>
+        <div class="segmented" role="group" aria-label="Font size">
+          <button type="button" data-font-pick="small" aria-pressed="false">Small</button>
+          <button type="button" data-font-pick="medium" aria-pressed="false">Medium</button>
+          <button type="button" data-font-pick="large" aria-pressed="false">Large</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="s-other">
+      <h2 class="card-title" id="s-other"><i data-lucide="sliders-horizontal" class="icon"></i>Other</h2>
+      <div class="setting-row">
+        <div class="label"><i data-lucide="indian-rupee" class="icon"></i><div><b>Currency</b><small>Used for amounts and your plan</small></div></div>
+        <div class="input-wrap"><select id="currency" aria-label="Currency">
+          <option value="INR">INR (&#8377;)</option><option value="USD">USD ($)</option><option value="EUR">EUR (&#8364;)</option><option value="GBP">GBP (&#163;)</option>
+        </select><i data-lucide="chevron-down" class="icon chev"></i></div>
+      </div>
+      <div class="setting-row">
+        <div class="label"><i data-lucide="rotate-ccw" class="icon"></i><div><b>Reset settings</b><small>Restore the default theme, text size and currency</small></div></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="resetSettings">Reset to default</button>
+      </div>
+    </section>
+
+    <section class="card about" aria-labelledby="s-about">
+      <button type="button" class="about-toggle" id="aboutToggle" aria-expanded="false" aria-controls="aboutBody">
+        <span class="card-title" id="s-about" style="margin:0"><i data-lucide="info" class="icon"></i>About FundPilot</span>
+        <i data-lucide="chevron-down" class="icon chev"></i>
+      </button>
+      <div id="aboutBody" hidden>
+        <p>FundPilot is a one-time financial planning simulator. Tell it your income, expenses and goals, and it suggests how to allocate what is left each month.</p>
+        <ul>
+          <li>Version 1.0.0</li>
+          <li>Recommendations come from a transparent rule-based engine, not machine learning.</li>
+          <li>No account, no database. Your financial inputs are processed once and never stored or logged.</li>
+          <li>Educational guidance only, not personalised financial advice.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</main>
+<nav class="bottom-nav" aria-label="Bottom">
+  <a class="bn" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="bn" href="calculator.html"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="bn" href="settings.html" aria-current="page"><i data-lucide="settings" class="icon"></i>Settings</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

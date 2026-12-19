@@ -1,0 +1,5 @@
+# Netlify serves the static frontend. The build step writes the backend URL
+# (your Render service) into frontend/js/config.js from the API_BASE_URL env var.
+[build]
+  publish = "frontend"
+  command = '''echo "window.FUNDPILOT_CONFIG = { API_BASE_URL: '$API_BASE_URL' };" > frontend/js/config.js'''

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-font="medium">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calculator - FundPilot</title>
+  <meta name="description" content="A simple calculator for quick money maths.">
+  <meta name="theme-color" content="#151c21">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>try{var p=JSON.parse(localStorage.getItem('fundpilot_prefs')||'{}'),r=document.documentElement;if(p.theme)r.dataset.theme=p.theme;if(p.font)r.dataset.font=p.font;}catch(e){}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="FundPilot home"><img src="assets/images/logo.svg" alt="" width="34" height="34"><span>Fund<b>Pilot</b></span></a>
+    <nav class="nav-desktop" aria-label="Main">
+        <a class="nav-link" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="calculator.html" aria-current="page"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+    </nav>
+    <div class="header-actions">
+        <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><i data-lucide="menu" class="icon"></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menu">
+  <div class="brand"><img src="assets/images/logo.svg" alt="" width="30" height="30"><span>Fund<b>Pilot</b></span></div>
+  <nav aria-label="Mobile">
+        <a class="nav-link" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="nav-link" href="calculator.html" aria-current="page"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="nav-link" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+  </nav>
+  <hr>
+  <div class="theme-toggle" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="light" aria-label="Light theme" aria-pressed="false"><i data-lucide="sun" class="icon"></i></button>
+          <button type="button" data-theme-set="dark" aria-label="Dark theme" aria-pressed="false"><i data-lucide="moon" class="icon"></i></button>
+        </div>
+</div>
+<main>
+  <div class="page-head"><h1>Calculator</h1><p>Quick maths for your budget. Nothing is saved.</p></div>
+  <section class="card calc-card" aria-label="Calculator">
+    <h2 class="card-title"><i data-lucide="calculator" class="icon"></i>Calculator</h2>
+    <div class="calc-display" aria-live="polite">
+      <div class="calc-expr" id="calcExpr"></div>
+      <div class="calc-value" id="calcValue">0</div>
+    </div>
+    <div class="keys">
+      <button type="button" class="key fn" data-key="clear" aria-label="Clear">C</button>
+      <button type="button" class="key fn" data-key="delete" aria-label="Delete last digit"><i data-lucide="delete" class="icon"></i></button>
+      <button type="button" class="key fn" data-key="percent" aria-label="Percent">%</button>
+      <button type="button" class="key op" data-key="/" aria-label="Divide">÷</button>
+      <button type="button" class="key " data-key="7">7</button>
+      <button type="button" class="key " data-key="8">8</button>
+      <button type="button" class="key " data-key="9">9</button>
+      <button type="button" class="key op" data-key="*" aria-label="Multiply">×</button>
+      <button type="button" class="key " data-key="4">4</button>
+      <button type="button" class="key " data-key="5">5</button>
+      <button type="button" class="key " data-key="6">6</button>
+      <button type="button" class="key op" data-key="-" aria-label="Subtract">−</button>
+      <button type="button" class="key " data-key="1">1</button>
+      <button type="button" class="key " data-key="2">2</button>
+      <button type="button" class="key " data-key="3">3</button>
+      <button type="button" class="key op" data-key="+" aria-label="Add">+</button>
+      <button type="button" class="key wide" data-key="0">0</button>
+      <button type="button" class="key " data-key="." aria-label="Decimal point">.</button>
+      <button type="button" class="key eq" data-key="equals" aria-label="Equals">=</button>
+    </div>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Bottom">
+  <a class="bn" href="index.html"><i data-lucide="house" class="icon"></i>Home</a>
+        <a class="bn" href="calculator.html" aria-current="page"><i data-lucide="calculator" class="icon"></i>Calculator</a>
+        <a class="bn" href="settings.html"><i data-lucide="settings" class="icon"></i>Settings</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/calculator.js"></script>
+</body>
+</html>
